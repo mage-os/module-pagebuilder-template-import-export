@@ -43,7 +43,13 @@ class ImportTemplate extends \Symfony\Component\Console\Command\Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $output->setDecorated(true);
-        $template = $this->templateManagement->importTemplateFromArchive($input->getOption(self::IMPORT_PATH));
+        $filePath = $input->getOption(self::IMPORT_PATH);
+        if ($filePath === null || $filePath === '') {
+            $output->writeln('The --filePath option is required.');
+            return Cli::RETURN_FAILURE;
+        }
+
+        $template = $this->templateManagement->importTemplateFromArchive($filePath);
         $externalUrls = $this->templateManagement->doSecurityScanForTemplate($template->getTemplate());
 
         $templateId = $template->getId();
