@@ -35,7 +35,7 @@ You can import templates from adminhtml ui always from the "Content > Elements >
 At the top of the page you'll se a CTA "Import Template", clicking on it a modal opens with an "Upload button" find the zip file from the search window and select it.
 Cli command is also supported for import:
 ```
-php bin/magento mage-os:pagebuilder_template:import
+php bin/magento mage-os:pagebuilder_template:import --filePath=<path to .zip>
 ```
 
 
